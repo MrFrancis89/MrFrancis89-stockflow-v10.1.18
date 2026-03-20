@@ -1,0 +1,158 @@
+/* onboarding.css — StockFlow Pro v10.1 */
+
+#sf-onboarding {
+    position: fixed; inset: 0; z-index: 99999;
+    background: var(--bg, #0a0a0f);
+    display: flex; flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    overflow: hidden;
+}
+#sf-onboarding.ob-exit { animation: obFadeOut 350ms ease forwards; }
+@keyframes obFadeOut { to { opacity: 0; transform: scale(0.96); } }
+
+.ob-track {
+    display: flex; flex: 1; width: 400%;
+    transition: transform 380ms cubic-bezier(0.4,0,0.2,1);
+    will-change: transform;
+}
+.ob-track.ob-notrans { transition: none; }
+
+.ob-slide {
+    width: 25%; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center;
+    padding: 2rem 1.75rem 1rem; gap: 1.1rem;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+
+/* Slide 1 — logo */
+.ob-logo {
+    width: 96px; height: 96px; border-radius: 24px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent-primary,#0A84FF), #5E5CE6);
+    display: flex; align-items: center; justify-content: center; font-size: 2.8rem;
+    animation: obPulse 2.4s ease-in-out infinite;
+    box-shadow: 0 0 0 0 rgba(10,132,255,.4);
+}
+@keyframes obPulse {
+    0%,100% { transform: scale(1);    box-shadow: 0 0 0 0   rgba(10,132,255,.4); }
+    50%      { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(10,132,255,0); }
+}
+.ob-title {
+    font-size: clamp(1.5rem,5vw,2.1rem); font-weight: 700; margin: 0;
+    color: var(--text,#f0f0f7); letter-spacing: -.02em; line-height: 1.2;
+}
+.ob-subtitle {
+    font-size: .95rem; color: var(--text-soft,#8e8ea0); line-height: 1.6;
+    margin: 0; max-width: 320px;
+}
+
+/* Slide 2 — tema */
+.ob-temas-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: .625rem;
+    width: 100%; max-width: 340px;
+}
+.ob-tema-card {
+    border-radius: 14px; padding: .875rem .625rem; cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ob-tema-card:active { transform: scale(.94); }
+.ob-tema-card.ob-sel { border-color: var(--accent-primary,#0A84FF); box-shadow: 0 0 0 3px rgba(10,132,255,.22); }
+.ob-tema-card[data-tema="escuro"]   { background: #0d0d14; color: #e0e0f0; }
+.ob-tema-card[data-tema="midnight"] { background: #000; color: #b0b8ff; }
+.ob-tema-card[data-tema="arctic"]   { background: #f5f7fa; color: #1a1a2e; }
+.ob-tema-card[data-tema="forest"]   { background: #0e1a14; color: #7ed4a0; }
+.ob-tema-icon  { font-size: 1.7rem; }
+.ob-tema-label { font-size: .75rem; font-weight: 600; letter-spacing: .03em; opacity: .9; }
+.ob-tema-preview {
+    width: 100%; height: 32px; border-radius: 7px;
+    display: flex; gap: 3px; padding: 5px; box-sizing: border-box;
+}
+.ob-tema-card[data-tema="escuro"]   .ob-tema-preview { background: #1a1a2e; }
+.ob-tema-card[data-tema="midnight"] .ob-tema-preview { background: #0a0a0f; }
+.ob-tema-card[data-tema="arctic"]   .ob-tema-preview { background: #e8ecf4; }
+.ob-tema-card[data-tema="forest"]   .ob-tema-preview { background: #0e1f16; }
+.ob-tema-preview span { display: block; border-radius: 3px; flex: 1; height: 100%; }
+.ob-tema-card[data-tema="escuro"]   .ob-tema-preview span:nth-child(1) { background:#0A84FF; flex:.4; }
+.ob-tema-card[data-tema="escuro"]   .ob-tema-preview span:nth-child(2) { background:#2a2a3e; }
+.ob-tema-card[data-tema="escuro"]   .ob-tema-preview span:nth-child(3) { background:#1e1e30; }
+.ob-tema-card[data-tema="midnight"] .ob-tema-preview span:nth-child(1) { background:#5E5CE6; flex:.4; }
+.ob-tema-card[data-tema="midnight"] .ob-tema-preview span:nth-child(2) { background:#111; }
+.ob-tema-card[data-tema="midnight"] .ob-tema-preview span:nth-child(3) { background:#0a0a0a; }
+.ob-tema-card[data-tema="arctic"]   .ob-tema-preview span:nth-child(1) { background:#0A84FF; flex:.4; }
+.ob-tema-card[data-tema="arctic"]   .ob-tema-preview span:nth-child(2) { background:#dde3f0; }
+.ob-tema-card[data-tema="arctic"]   .ob-tema-preview span:nth-child(3) { background:#c8d0e4; }
+.ob-tema-card[data-tema="forest"]   .ob-tema-preview span:nth-child(1) { background:#2ecc71; flex:.4; }
+.ob-tema-card[data-tema="forest"]   .ob-tema-preview span:nth-child(2) { background:#152b1e; }
+.ob-tema-card[data-tema="forest"]   .ob-tema-preview span:nth-child(3) { background:#0e1f16; }
+
+/* Slide 3 — form */
+.ob-form { display: flex; flex-direction: column; gap: .625rem; width: 100%; max-width: 340px; }
+.ob-input {
+    background: var(--surface,#16162a);
+    border: 1.5px solid var(--border,rgba(255,255,255,.1));
+    border-radius: 11px; padding: .8rem 1rem; font-size: 16px;
+    color: var(--text,#f0f0f7); outline: none; width: 100%;
+    box-sizing: border-box; font-family: inherit; -webkit-appearance: none;
+    transition: border-color 160ms;
+}
+.ob-input:focus { border-color: var(--accent-primary,#0A84FF); }
+.ob-input::placeholder { color: var(--text-muted,#555570); }
+
+/* Slide 4 — bullets */
+.ob-bullets { display: flex; flex-direction: column; gap: .875rem; width: 100%; max-width: 340px; text-align: left; }
+.ob-bullet {
+    display: flex; align-items: flex-start; gap: .75rem;
+    padding: .8rem .875rem; border-radius: 12px;
+    background: var(--surface,#16162a);
+    animation: obSlideIn 300ms ease backwards;
+}
+.ob-bullet:nth-child(2) { animation-delay: 80ms; }
+.ob-bullet:nth-child(3) { animation-delay: 160ms; }
+@keyframes obSlideIn { from { opacity:0; transform:translateY(10px); } }
+.ob-bullet-ico { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+.ob-bullet-text strong { display: block; color: var(--text,#f0f0f7); font-size: .9rem; font-weight: 600; margin-bottom: .15rem; }
+.ob-bullet-text span { color: var(--text-soft,#8e8ea0); font-size: .81rem; line-height: 1.5; }
+
+/* Footer */
+.ob-footer {
+    display: flex; flex-direction: column; align-items: center;
+    gap: .875rem; padding: .875rem 1.5rem 1.25rem; flex-shrink: 0;
+}
+.ob-dots { display: flex; gap: 5px; align-items: center; }
+.ob-dot {
+    width: 6px; height: 6px; border-radius: 99px;
+    background: var(--text-muted,#444460);
+    transition: width 260ms ease, background 260ms ease;
+}
+.ob-dot.ob-active { width: 20px; background: var(--accent-primary,#0A84FF); }
+.ob-btn {
+    width: 100%; max-width: 340px; padding: .9rem 1.5rem; border-radius: 13px;
+    border: none; font-size: .97rem; font-weight: 600; cursor: pointer;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    font-family: inherit; transition: transform 130ms ease, opacity 130ms ease;
+}
+.ob-btn:active { transform: scale(.97); }
+.ob-btn-primary { background: var(--accent-primary,#0A84FF); color: #fff; }
+.ob-btn-ghost { background: transparent; color: var(--text-soft,#8e8ea0); font-size: .88rem; font-weight: 500; padding: .55rem; }
+
+/* Theme overrides */
+body.theme-arctic #sf-onboarding, body.light-mode #sf-onboarding { background: #f5f7fa; }
+body.theme-arctic .ob-title, body.light-mode .ob-title { color: #1a1a2e; }
+body.theme-arctic .ob-subtitle, body.light-mode .ob-subtitle { color: #5a6480; }
+body.theme-arctic .ob-bullet, body.light-mode .ob-bullet { background: #e8ecf4; }
+body.theme-arctic .ob-bullet-text strong, body.light-mode .ob-bullet-text strong { color: #1a1a2e; }
+body.theme-arctic .ob-bullet-text span, body.light-mode .ob-bullet-text span { color: #5a6480; }
+body.theme-arctic .ob-input, body.light-mode .ob-input { background: #f0f4fa; border-color: #c8d0e4; color: #1a1a2e; }
+body.theme-arctic .ob-input::placeholder, body.light-mode .ob-input::placeholder { color: #8899aa; }
+body.theme-forest #sf-onboarding { background: #0a150e; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ob-logo { animation: none; }
+    .ob-track { transition: none; }
+    .ob-bullet { animation: none; }
+    #sf-onboarding.ob-exit { animation: none; opacity: 0; }
+}
